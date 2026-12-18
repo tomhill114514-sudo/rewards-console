@@ -314,6 +314,7 @@ export interface HistoryRun {
 }
 
 export interface Plan {
+    [key: string]: unknown
     version: number
     mode: 'browser' | 'api'
     enabledWorkers: string[]
