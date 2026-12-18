@@ -2,7 +2,21 @@
 
 [Microsoft-Rewards-Script](https://github.com/TheNetsky/Microsoft-Rewards-Script) 的图形界面。只连接脚本自带的 Control API，不改动脚本本身。
 
-## 使用
+## 下载发布版（不需要 npm install）
+
+1. 从 [Releases](../../releases) 下载 `rewards-console-v*.zip` 并解压。
+2. 在**脚本目录**运行 `npm run api`（保持窗口开着）。
+3. 在解压出来的文件夹里运行：
+
+   ```powershell
+   node server.mjs
+   ```
+
+4. 浏览器打开 http://localhost:3000
+
+`server.mjs` 只用 Node 自带模块，只监听本机 127.0.0.1。换端口用 `$env:PORT = "3001"`，API 不在默认地址时用 `$env:MRS_API_URL = "http://127.0.0.1:端口"`。
+
+## 从源码运行
 
 1. 在**脚本目录**启动 Control API（保持窗口开着）：
 
@@ -34,5 +48,6 @@
 ```powershell
 npm run dev        # 开发服务器（热更新）
 npm test           # 单元测试
-npm run build      # 类型检查 + 打包
+npm run build      # 类型检查 + 打包到 dist/
+npm run serve      # 用 server.mjs 运行打包结果（与发布版相同）
 ```
