@@ -14,7 +14,7 @@ import type {
 } from '../api/types'
 import { useFeedback } from '../components/feedback'
 import { describeError } from '../lib/errors'
-import { maskEmail } from '../lib/format'
+import { maskEmail, maskEmailsInText } from '../lib/format'
 import { mergeLogs } from '../lib/logs'
 import { createClient, loadConnection, saveConnection, type ConnectionSettings } from './connection'
 
@@ -59,6 +59,8 @@ interface ConsoleState {
     toggleTheme(): void
     /** An email as it should be displayed (masked in privacy mode). */
     email(value: string | null | undefined): string
+    /** Free text (log messages, errors) with emails masked in privacy mode. */
+    text(value: string): string
 }
 
 const Ctx = createContext<ConsoleState | null>(null)
@@ -267,7 +269,8 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
         togglePrivacy: () => setPrivacy(p => !p),
         theme,
         toggleTheme: () => setTheme(t => (t === 'dark' ? 'light' : 'dark')),
-        email: v => (!v ? '—' : privacy ? maskEmail(v) : v)
+        email: v => (!v ? '—' : privacy ? maskEmail(v) : v),
+        text: v => (privacy ? maskEmailsInText(v) : v)
     }
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>

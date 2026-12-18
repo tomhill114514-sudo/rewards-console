@@ -167,7 +167,7 @@ function Hero() {
 }
 
 function CompletionCard() {
-    const { status, history, email } = useConsole()
+    const { status, history, email, text } = useConsole()
     const shown = displayedRun(status, history)
     const run = shown?.run
     const counts = run?.completion?.activities
@@ -192,7 +192,7 @@ function CompletionCard() {
                                             {d.platform && <span className="chip">{d.platform === 'desktop' ? '电脑端' : '手机端'}</span>}
                                         </div>
                                         <div className="small muted">
-                                            {email(d.email)} · {d.message || d.reason}
+                                            {email(d.email)} · {d.message ? text(d.message) : d.reason}
                                         </div>
                                     </div>
                                 </div>
@@ -208,7 +208,7 @@ function CompletionCard() {
 }
 
 function RecentLogs() {
-    const { logs, email } = useConsole()
+    const { logs, email, text } = useConsole()
     const recent = logs.filter(l => l.level !== 'debug').slice(-8).reverse()
     return (
         <Card title="最近日志" actions={<a className="link small" href="#/logs">全部日志 <ArrowRight size={13} /></a>} flush>
@@ -221,7 +221,7 @@ function RecentLogs() {
                             <span className="num faint">{formatClock(l.ts ?? l.receivedAt ?? null)}</span>
                             <span className="ellipsis">
                                 {l.user && l.user.includes('@') && <span className="faint">{email(l.user)} · </span>}
-                                {l.message}
+                                {text(l.message)}
                             </span>
                         </div>
                     ))}

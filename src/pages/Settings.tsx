@@ -355,7 +355,7 @@ function ScheduleCard() {
 }
 
 function DiagnosticsCard() {
-    const { diagnostics, client, settings } = useConsole()
+    const { diagnostics, client, settings, text } = useConsole()
     const { toast } = useFeedback()
     const open = async (name: string, file: string) => {
         try {
@@ -378,7 +378,7 @@ function DiagnosticsCard() {
                                 <span className="mono small ellipsis">{d.name}</span>
                                 <span className="small faint">{formatDateTime(d.createdAt)}</span>
                             </div>
-                            {d.error && <div className="diag-error mono">{d.error}</div>}
+                            {d.error && <div className="diag-error mono">{text(d.error)}</div>}
                             <div className="row">
                                 {d.hasScreenshot && (
                                     <Button size="sm" icon={<Image />} onClick={() => open(d.name, 'screenshot.png')} disabled={settings.mode === 'demo'}>

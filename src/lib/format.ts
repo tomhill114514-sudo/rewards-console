@@ -56,3 +56,10 @@ export function maskEmail(email: string): string {
     if (at < 1) return email
     return `${email.slice(0, Math.min(2, at))}•••${email.slice(at)}`
 }
+
+const EMAIL_IN_TEXT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
+
+/** Masks every email address inside free text such as a log message. */
+export function maskEmailsInText(text: string): string {
+    return text.replace(EMAIL_IN_TEXT, maskEmail)
+}

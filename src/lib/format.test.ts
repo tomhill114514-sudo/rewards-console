@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatPoints, formatRelative, maskEmail } from './format'
+import { formatDuration, formatPoints, formatRelative, maskEmail, maskEmailsInText } from './format'
 
 describe('formatPoints', () => {
     it('shows 未知 for null instead of 0', () => {
@@ -44,5 +44,16 @@ describe('maskEmail', () => {
     })
     it('leaves non-emails alone', () => {
         expect(maskEmail('API')).toBe('API')
+    })
+})
+
+describe('maskEmailsInText', () => {
+    it('masks every email inside a log message', () => {
+        expect(maskEmailsInText('Starting account: xiaoyu.lin@example.com | then wei.zhang@example.com')).toBe(
+            'Starting account: xi•••@example.com | then we•••@example.com'
+        )
+    })
+    it('leaves text without emails unchanged', () => {
+        expect(maskEmailsInText('电脑端搜索 5/30 | batch pointsGained=15')).toBe('电脑端搜索 5/30 | batch pointsGained=15')
     })
 })

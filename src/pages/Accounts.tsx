@@ -20,6 +20,7 @@ function Avatar({ email }: { email: string }) {
 }
 
 function DetailList({ title, items, omitted, tone }: { title: string; items: CompletionDetail[] | undefined; omitted?: number; tone: string }) {
+    const { text } = useConsole()
     if (!items?.length) return null
     return (
         <div className="detail-group">
@@ -32,7 +33,7 @@ function DetailList({ title, items, omitted, tone }: { title: string; items: Com
                         {d.title ?? d.label}
                         {d.platform && <span className="faint"> · {d.platform === 'desktop' ? '电脑端' : '手机端'}</span>}
                     </span>
-                    <span className="faint small ellipsis">{d.category === 'completed' ? '' : d.message || label(REASON_LABEL, d.reason)}</span>
+                    <span className="faint small ellipsis">{d.category === 'completed' ? '' : d.message ? text(d.message) : label(REASON_LABEL, d.reason)}</span>
                     <span className="num small">{d.pointsKnown ? formatGain(d.pointsGained ?? 0) : ''}</span>
                 </div>
             ))}

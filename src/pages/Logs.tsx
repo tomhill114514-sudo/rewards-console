@@ -10,7 +10,7 @@ const LEVEL_TAG: Record<string, string> = { debug: '调试', info: '信息', war
 const PLATFORM_TAG: Record<string, string> = { DESKTOP: '电脑', MOBILE: '手机', MAIN: '' }
 
 export function LogsPage() {
-    const { logs, clearLogs, accounts, email } = useConsole()
+    const { logs, clearLogs, accounts, email, text } = useConsole()
     const [level, setLevel] = useState<'debug' | 'info' | 'warn' | 'error'>('info')
     const [account, setAccount] = useState('')
     const [query, setQuery] = useState('')
@@ -86,7 +86,7 @@ export function LogsPage() {
                             </span>
                             <span className="log-msg">
                                 {l.user && l.user.includes('@') && <span className="log-user">{email(l.user)}</span>}
-                                {l.message}
+                                {text(l.message)}
                             </span>
                         </div>
                     ))
