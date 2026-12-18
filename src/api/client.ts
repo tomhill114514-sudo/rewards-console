@@ -28,6 +28,7 @@ export interface ApiClient {
     readonly mode: 'http' | 'demo'
     get<T>(path: string): Promise<T>
     getWithEtag<T>(path: string): Promise<{ data: T; etag: string | null }>
+    getBlob(path: string): Promise<Blob>
     send<T>(method: WriteMethod, path: string, body?: unknown, headers?: Record<string, string>): Promise<T>
     subscribe(handlers: StreamHandlers): () => void
     fileUrl(path: string): string
@@ -82,6 +83,10 @@ export function createHttpClient({ baseUrl = '/api', token = '', fetchImpl }: Ht
         async getWithEtag<T>(path: string) {
             const res = await request(path, { headers: authHeaders() })
             return { data: (await res.json()) as T, etag: res.headers.get('ETag') }
+        },
+        async getBlob(path: string) {
+            const res = await request(path, { headers: authHeaders() })
+            return res.blob()
         },
         async send<T>(method: WriteMethod, path: string, body?: unknown, headers: Record<string, string> = {}) {
             const res = await request(path, {

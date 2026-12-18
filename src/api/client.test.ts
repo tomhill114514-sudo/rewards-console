@@ -72,6 +72,15 @@ describe('createHttpClient', () => {
         expect(err.status).toBe(0)
     })
 
+    it('downloads files with the Authorization header', async () => {
+        const f = fakeFetch(() => new Response('PNGDATA', { status: 200 }))
+        const client = createHttpClient({ baseUrl: '/api', token: 'abc', fetchImpl: f.impl })
+        const blob = await client.getBlob('/diagnostics/run1/screenshot.png')
+        expect(await blob.text()).toBe('PNGDATA')
+        expect(f.calls[0].url).toBe('/api/diagnostics/run1/screenshot.png')
+        expect(new Headers(f.calls[0].init.headers).get('Authorization')).toBe('Bearer abc')
+    })
+
     it('builds download URLs with the token only for direct connections', () => {
         const direct = createHttpClient({ baseUrl: 'http://h:3010/', token: 't k', fetchImpl: fetch })
         expect(direct.fileUrl('/events')).toBe('http://h:3010/events?token=t%20k')

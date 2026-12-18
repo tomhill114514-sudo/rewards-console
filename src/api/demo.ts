@@ -838,6 +838,9 @@ export function createDemoClient({ speed = 1 }: DemoOptions = {}): ApiClient {
         getWithEtag: async <T>(path: string) => ({ data: await respond<T>(() => read(path)), etag: path === '/config' ? rev() : null }),
         send: <T>(method: WriteMethod, path: string, body?: unknown, headers: Record<string, string> = {}) =>
             respond<T>(() => write(method, path, body, headers)),
+        getBlob: async (path: string) => {
+            throw new ApiError(404, `演示模式没有诊断文件：${path}`)
+        },
         fileUrl: () => '#',
         subscribe(handlers) {
             subscribers.add(handlers)
