@@ -2,6 +2,7 @@
   "name": "rewards-console",
   "private": true,
   "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "description": "Microsoft-Rewards-Script 的中文 Web 控制台（连接 Control API）",
   "scripts": {

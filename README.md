@@ -51,3 +51,7 @@ npm test           # 单元测试
 npm run build      # 类型检查 + 打包到 dist/
 npm run serve      # 用 server.mjs 运行打包结果（与发布版相同）
 ```
+
+## 许可证
+
+GPL-3.0，与 Microsoft-Rewards-Script 一致（演示模式里带有脚本示例配置的副本）。
