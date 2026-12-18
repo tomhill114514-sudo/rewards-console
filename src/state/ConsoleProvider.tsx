@@ -28,7 +28,8 @@ interface ConsoleState {
     setSettings(s: ConnectionSettings): void
     phase: Phase
     connectError: string | null
-    streamOk: boolean
+    /** null while the live stream is opening, then whether it is connected. */
+    streamOk: boolean | null
     reconnect(): void
 
     status: Status | null
@@ -85,7 +86,7 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
 
     const [phase, setPhase] = useState<Phase>('connecting')
     const [connectError, setConnectError] = useState<string | null>(null)
-    const [streamOk, setStreamOk] = useState(false)
+    const [streamOk, setStreamOk] = useState<boolean | null>(null)
 
     const [status, setStatus] = useState<Status | null>(null)
     const [points, setPoints] = useState<Points | null>(null)
@@ -198,7 +199,7 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
         })
         return () => {
             unsubscribe()
-            setStreamOk(false)
+            setStreamOk(null)
             if (pointsTimer.current) clearTimeout(pointsTimer.current)
             if (logTimer.current) clearTimeout(logTimer.current)
             pointsTimer.current = logTimer.current = null

@@ -26,8 +26,15 @@ export function BrandMark({ className = 'brand-mark' }: { className?: string }) 
 }
 
 export function StatePill() {
-    const { status } = useConsole()
+    const { status, streamOk } = useConsole()
     const state = status?.state ?? 'idle'
+    // Without the live stream the last known state may be stale; say so instead of guessing.
+    if (streamOk === false)
+        return (
+            <Badge tone="orange" dot>
+                连接中断
+            </Badge>
+        )
     const tone = state === 'running' || state === 'starting' ? 'green' : state === 'stopping' ? 'orange' : 'muted'
     const regen = status?.operation === 'session-regeneration' && state !== 'idle'
     return (
@@ -67,8 +74,8 @@ export function Shell({ route, children, actions }: { route: Route; children: Re
                 </nav>
                 <div className="sidebar-foot">
                     <div className="row">
-                        {streamOk ? <Wifi size={14} color="var(--green)" /> : <WifiOff size={14} color="var(--orange)" />}
-                        <span>{streamOk ? '实时连接正常' : '实时连接重连中…'}</span>
+                        {streamOk === false ? <WifiOff size={14} color="var(--orange)" /> : <Wifi size={14} color={streamOk ? 'var(--green)' : 'var(--text-3)'} />}
+                        <span>{streamOk === null ? '正在连接实时数据…' : streamOk ? '实时连接正常' : '实时连接重连中…'}</span>
                     </div>
                     <div className="row">
                         <span>{MODE_LABEL[settings.mode]}</span>

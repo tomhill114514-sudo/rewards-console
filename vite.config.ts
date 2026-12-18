@@ -1,6 +1,7 @@
 import type { ProxyOptions } from 'vite'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { closeWhenUpstreamCloses } from './src/lib/proxyGuard'
 
 // The Control API started with `npm run api` in the Microsoft-Rewards-Script folder.
 const API_TARGET = process.env.MRS_API_URL || 'http://127.0.0.1:3010'
@@ -15,6 +16,7 @@ const proxy: Record<string, ProxyOptions> = {
         rewrite: path => path.replace(/^\/api/, '') || '/',
         configure: p => {
             p.on('proxyReq', req => req.removeHeader('origin'))
+            closeWhenUpstreamCloses(p)
         }
     }
 }
