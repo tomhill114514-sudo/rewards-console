@@ -18,7 +18,7 @@ import { maskEmail } from '../lib/format'
 import { mergeLogs } from '../lib/logs'
 import { createClient, loadConnection, saveConnection, type ConnectionSettings } from './connection'
 
-type DataKey = 'status' | 'points' | 'accounts' | 'history' | 'plan' | 'sessions' | 'schedule' | 'diagnostics'
+import { ALL_KEYS, initialLoad, type DataKey } from './initialLoad'
 type Phase = 'connecting' | 'ready' | 'offline'
 type Theme = 'dark' | 'light'
 
@@ -112,7 +112,7 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
     }, [privacy])
 
     const refresh = useCallback(
-        async (keys: DataKey[] = ['status', 'points', 'accounts', 'history', 'plan', 'sessions', 'schedule', 'diagnostics']) => {
+        async (keys: DataKey[] = ALL_KEYS) => {
             const loaders: Record<DataKey, () => Promise<void>> = {
                 status: async () => setStatus(await client.get<Status>('/status')),
                 points: async () => setPoints(await client.get<Points>('/points')),
@@ -145,9 +145,10 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
         setLogs([])
         ;(async () => {
             try {
-                await client.get('/health')
-                await refresh()
-                if (!cancelled) setPhase('ready')
+                const { partialError } = await initialLoad(client, refresh)
+                if (cancelled) return
+                setPhase('ready')
+                if (partialError) toast('err', `部分数据读取失败：${describeError(partialError)}`)
             } catch (err) {
                 if (!cancelled) {
                     setConnectError(describeError(err))
@@ -158,7 +159,7 @@ export function ConsoleProvider({ children }: { children: ReactNode }) {
         return () => {
             cancelled = true
         }
-    }, [client, refresh, attempt])
+    }, [client, refresh, attempt, toast])
 
     // Live stream: status, logs and exits.
     const pointsTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
